@@ -167,7 +167,8 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 export default async function StoryHome({params}: Props) {
   const {lang} = await params;
   if (lang !== "ro" && lang !== "en") notFound();
-  preload("/story-first/matrita.webp", { as: "image", fetchPriority: "high" });
+  preload("/story-first/matrita-mobil.webp", { as: "image", fetchPriority: "high", media: "(max-width: 720px)" });
+  preload("/story-first/matrita.webp", { as: "image", fetchPriority: "high", media: "(width > 720px)" });
   const t = copy[lang];
   const home = introduction[lang];
   const notes = studioNotes[lang];

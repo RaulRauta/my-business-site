@@ -8,10 +8,12 @@ import { Cormorant_Garamond } from "next/font/google";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  preload: false,
 });
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
+  preload: false,
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -80,7 +82,7 @@ export default function RootLayout({
 
       <body className="relative min-h-screen overflow-x-hidden bg-[#07111a] text-white">
         {/* BACKGROUND SYSTEM */}
-        <div className="pointer-events-none fixed inset-0 z-0">
+        <div className="pointer-events-none fixed inset-0 z-0" data-legacy-backdrop aria-hidden="true">
           {/* BASE */}
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(52,211,153,0.105),transparent_36%),radial-gradient(circle_at_82%_12%,rgba(34,211,238,0.09),transparent_34%),radial-gradient(circle_at_45%_48%,rgba(15,118,110,0.055),transparent_44%),linear-gradient(180deg,#0a1823_0%,#06111a_48%,#050c14_100%)]" />
 

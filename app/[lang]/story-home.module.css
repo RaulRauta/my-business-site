@@ -296,6 +296,8 @@
 
 /* Matrița: one engraved surface, with real links and typography set on top. */
 .page[data-story-view="home"]{--base:#10141b;--panel:#171b20;--ink:#fff0d6;--muted:#ded3bf;--mint:#a9ed9e;--line:#c8b79c40;background:var(--base)}
+.page[data-story-view="home"]{--home-engraving:url('/story-first/matrita.webp')}
+@media(max-width:720px){.page[data-story-view="home"]{--home-engraving:url('/story-first/matrita-mobil.webp')}}
 .page[data-story-view="home"]::before,.page[data-story-view="home"]::after{display:none}
 .page[data-story-view="home"] .hero{
   --plate-h:clamp(470px,47vw,765px);
@@ -309,7 +311,7 @@
   position:absolute;z-index:-1;inset:calc(-1 * var(--plate-header,77px)) 0 auto;
   height:calc(var(--plate-h) + var(--plate-header,77px));overflow:hidden;
   pointer-events:none;color:#a6e789;
-  background:#10141b url('/story-first/matrita.webp') center / cover no-repeat;
+  background:#10141b var(--home-engraving) center / cover no-repeat;
 }
 .printStage::after{
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -598,7 +600,7 @@
 }
 .flowBackdrop>i{
   position:absolute;display:block;
-  background:url('/story-first/matrita.webp') no-repeat;
+  background:var(--home-engraving) no-repeat;
   mix-blend-mode:screen;
 }
 /* Three different cuts from the original engraving, not a second illustration. */
@@ -802,6 +804,16 @@
 
 /* Keep the engraving still; only the loose particles travel through the light. */
 .printThreadGlow{opacity:.24;filter:blur(7px)}
+@media(max-width:720px){
+  /* A soft light cast by one path, with no second stroke on WebKit. */
+  .printThreadGlow{display:none}
+  .printThread .printThreadBase{
+    stroke-width:1.55px;
+    opacity:.86;
+    filter:drop-shadow(0 0 3px #aee983a0) drop-shadow(0 0 6px #9bec655e);
+  }
+}
+
 .page[data-story-view="home"] .printStage::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse 29% 26% at 75% 55%,#c9ed902a,transparent 95%);

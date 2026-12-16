@@ -35,6 +35,10 @@ body {
   overflow-x: hidden;
 }
 
+/* Studio pages paint their own opaque Matrița paper. Keep the old shell off these routes. */
+body:has([data-story-view]) > [data-legacy-backdrop] { display: none; }
+
+
 * {
   -webkit-tap-highlight-color: transparent;
 }
