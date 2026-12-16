@@ -879,3 +879,48 @@
     background:radial-gradient(ellipse at 42% 50%,#10141be8 4%,#10141b9e 39%,transparent 73%);
   }
 }
+
+/* A portrait composition: readable labels, direct taps, and quieter space for the copy. */
+@media(max-width:720px){
+  .page[data-story-view="home"]{--pad:clamp(16px,5.15vw,36px)}
+  .page[data-story-view="home"] .hero h1{font-size:clamp(38px,10.5vw,71px)}
+  .page[data-story-view="home"] .heroCopy{min-height:clamp(361px,106vw,530px)}
+  .page[data-story-view="home"] .intro{
+    font-size:clamp(15px,3.8vw,18px);
+    line-height:1.55;
+    text-shadow:0 1px 5px #10141b,0 1px 13px #10141b;
+  }
+  .page[data-story-view="home"] .openingGallery .steppedProjects{
+    --rise:clamp(10px,2.9vw,18px);gap:clamp(4px,1.3vw,9px);padding-inline:clamp(8px,2.55vw,18px)
+  }
+  .page[data-story-view="home"] .openingGallery .frame{aspect-ratio:.79;min-height:115px}
+  .page[data-story-view="home"] .openingGallery .frame::after{
+    background:linear-gradient(180deg,transparent 35%,#10141b50 52%,#10141be8 78%,#10141bf6)
+  }
+  .page[data-story-view="home"] .openingGallery .frameName{
+    display:flex;align-items:end;inset-inline:clamp(6px,1.9vw,12px);bottom:9px;
+    min-height:2.4em;font-size:clamp(11.5px,3.15vw,17px);line-height:1.16;white-space:normal;
+    text-wrap:balance;
+  }
+  .page[data-story-view="home"] .openingGallery .frameIndex{
+    bottom:calc(10px + 2.48 * clamp(11.5px,3.15vw,17px));font-size:10px;
+  }
+  .page[data-story-view="home"] .openingGallery .flowFoot{
+    gap:6px;align-items:start;font-size:clamp(9px,2.45vw,12px);line-height:1.4;padding-bottom:13px;
+  }
+  .page[data-story-view="home"] .openingGallery .flowFoot span:first-child{white-space:normal}
+  .flowEdition .homeChapter{padding-block-end:clamp(32px,8vw,57px)}
+  .flowEdition .homeChapter + .homeChapter{padding-top:clamp(26px,6.6vw,47px)}
+  .flowEdition .homeChapter h2{font-size:clamp(30px,8.35vw,56px);line-height:1.04}
+  .flowEdition .printFolio .eyebrow{letter-spacing:.14em}
+  .flowEdition .projectPrint{aspect-ratio:4/3}
+  .flowEdition .projectPrint[data-project-print="arta"] img{object-position:58% 49%}
+  .flowEdition .projectPrint[data-project-print="zeph"] img{object-position:53% 45%}
+  .flowEdition .projectPrint[data-project-print="aha"] img{object-position:48% 43%}
+  .flowEdition .projectNotes>p:not(.projectLabel){font-size:16px;line-height:1.58}
+  .flowEdition .projectStory{padding-block:19px 15px}
+  .flowEdition .methodSequence,.flowEdition .labProofs{font-size:15px;line-height:1.6}
+  .flowEdition .studioPurpose{min-height:0;padding-bottom:clamp(58px,13vw,96px)}
+  .page[data-story-view="home"] .footerEnd{padding-bottom:max(13px,env(safe-area-inset-bottom))}
+  .page[data-story-view="home"] [data-lang-switch]{min-width:44px}
+}

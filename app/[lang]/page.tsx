@@ -240,7 +240,7 @@ export default async function StoryHome({params}: Props) {
             <ol className={styles.projectStories}>
               {work.map((entry, i) => <li key={entry.id} className={styles.projectStory}>
                 <figure className={styles.projectPrint} data-project-print={entry.id} data-home-reveal>
-                  <div className={styles.projectImage}><Image src={`/story-first/${entry.id}.webp`} alt={entry[lang].alt} fill sizes="(max-width: 720px) 94vw, (max-width: 1600px) 50vw, 750px" /></div>
+                  <div className={styles.projectImage}><Image src={`/story-first/${entry.id}.webp`} alt={entry[lang].alt} fill sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1600px) 50vw, 750px" /></div>
                 </figure>
                 <div className={styles.projectNotes} data-home-reveal="copy">
                   <p className={styles.projectLabel}><span aria-hidden="true">0{i+1} / </span>{entry[lang].type}</p>
