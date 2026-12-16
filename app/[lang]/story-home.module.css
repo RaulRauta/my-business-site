@@ -558,3 +558,169 @@
     opacity:.20;
   }
 }
+
+/* Acasă: a studio introduction followed by three editorial project spreads. */
+.homeChapter{width:min(100%,1600px);margin-inline:auto;padding:clamp(34px,5.6vw,88px) var(--pad);scroll-margin-top:120px}
+.homeChapter + .homeChapter{padding-top:clamp(28px,4vw,68px)}
+.studioIntro{display:grid;grid-template-columns:1.26fr 1fr;gap:clamp(16px,5vw,85px);align-items:end;margin-top:clamp(18px,3vw,44px)}
+.homeChapter h2{color:var(--ink);font-size:clamp(34px,5.1vw,77px);line-height:1.02;letter-spacing:-.05em;text-wrap:balance}
+.studioIntro p,.studioPurpose>p{max-width:43ch;color:var(--muted);font-size:clamp(16px,1.3vw,20px);line-height:1.6}
+.chapterHeading{margin-block:clamp(18px,3vw,44px) clamp(24px,4vw,60px)}
+.projectStories{list-style:none;padding:0;margin:0}
+.projectStory{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(18px,5vw,84px);padding-block:clamp(20px,3.8vw,56px);border-top:1px solid var(--line)}
+.projectStory:last-child{border-bottom:1px solid var(--line)}
+.projectStory:nth-child(2){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.projectStory:nth-child(2) figure{grid-column:2;grid-row:1}
+.projectStory:nth-child(2) .projectNotes{grid-column:1;grid-row:1}
+.projectPrint{position:relative;margin:0;aspect-ratio:1.76;background:#192129;outline:1px solid var(--line);outline-offset:4px;overflow:hidden}
+.projectPrint img{object-fit:cover;object-position:50% 50%}
+.projectPrint[data-project-print="zeph"] img{object-position:center 45%}
+.projectPrint[data-project-print="aha"] img{object-position:50% 43%}
+.projectNotes h3{margin:6px 0 10px;color:var(--ink);font-size:clamp(25px,3.1vw,50px);line-height:1.06;letter-spacing:-.04em}
+.projectNotes>p:not(.projectLabel){margin:0 0 9px;max-width:42ch;color:var(--muted);font-size:clamp(15px,1.13vw,18px);line-height:1.55}
+.projectLabel{color:var(--mint);font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase}
+.homeLink{display:inline-flex;min-height:44px;align-items:center;gap:8px;color:var(--ink);font-weight:650;font-size:15px;text-decoration:underline;text-decoration-color:#a9ed9e77;text-underline-offset:5px}
+.homeLink:hover{color:var(--mint);text-decoration-color:var(--mint)}
+.homeLink:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.homeLink svg{width:1em;height:1em}
+.studioPurpose{position:relative;isolation:isolate;padding-bottom:clamp(65px,9vw,135px)}
+.studioPurpose::before{content:"";position:absolute;inset:30px 0 0 35%;background:url('/story-first/matrita-imprint.svg') right center/contain no-repeat;opacity:.24;pointer-events:none;z-index:-1}
+.studioPurpose h2{margin-block:clamp(18px,3vw,46px) 12px}
+.purposeLinks{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px}
+.page[data-story-view="home"] .heroCopy{min-height:var(--plate-h)}
+@media(max-width:720px){
+  .page[data-story-view="home"] .heroCopy{min-height:clamp(375px,111vw,545px)}
+  .studioIntro,.projectStory,.projectStory:nth-child(2){grid-template-columns:minmax(0,1fr)}
+  .projectStory:nth-child(2) :is(figure,.projectNotes){grid-column:auto;grid-row:auto}
+  .studioIntro{gap:10px}
+  .projectStory{padding-block:22px 14px;gap:18px}
+  .projectPrint{aspect-ratio:1.6;outline-offset:2px}
+  .studioPurpose::before{inset-inline-start:16%;opacity:.13}
+}
+@media(min-width:721px) and (max-width:990px){.page[data-story-view="home"] .intro{max-inline-size:min(37ch,49%)!important}}
+.projectPrint[data-project-print="zeph"] img{transform:scale(1.055);transform-origin:left center}
+
+/* The opening engraving dissolves into one ink plate beneath the whole story. */
+.flowEdition{--paper-ink:#f7dcb1;--ink-ground:#10141b}
+.flowEdition::before{
+  background:radial-gradient(ellipse at 86% 9%,#b1aa7a14,transparent 35%),
+    radial-gradient(ellipse at 12% 58%,#73967d12,transparent 38%),
+    radial-gradient(ellipse at 83% 100%,#af8f6428,transparent 34%);
+}
+.flowBackdrop{
+  position:absolute;z-index:-1;inset:0;pointer-events:none;overflow:hidden;
+  mask-image:linear-gradient(to bottom,transparent,#000 4% 91%,transparent);
+}
+.flowBackdrop>i{
+  position:absolute;display:block;
+  background:url('/story-first/matrita.webp') no-repeat;
+  mix-blend-mode:screen;
+}
+/* Three different cuts from the original engraving, not a second illustration. */
+.waveTide{
+  inset:-1% -12% auto 13%;height:34%;
+  background-position:66% 64%;background-size:auto 155%;
+  transform:rotate(12deg);
+  opacity:.49;
+  mask-image:radial-gradient(ellipse at 86% 28%,#000 4%,#000b 35%,transparent 71%);
+}
+.waveMiddle{
+  inset:32% auto auto -29%;width:112%;height:37%;
+  background-position:22% 93%;background-size:auto 155%;
+  transform:rotate(-25deg);
+  opacity:.40;
+  mask-image:radial-gradient(ellipse at 38% 58%,#000 9%,#000b 42%,transparent 74%);
+}
+.waveReturn{
+  inset:auto -17% -3% 15%;height:41%;
+  background-position:88% 40%;background-size:auto 125%;
+  transform:rotate(-17deg);
+  opacity:.48;
+  mask-image:radial-gradient(ellipse at 83% 56%,#000 11%,#0009 44%,transparent 74%);
+}
+.flowEdition .homeChapter{position:relative}
+.flowEdition .printFolio::after{
+  height:2px;opacity:.72;
+  background:repeating-linear-gradient(90deg,#d9bc9176 0 2px,transparent 2px 6px);
+  mask-image:linear-gradient(to right,#000,transparent 77%,#000);
+}
+.flowEdition :is(.studioIntro>p,.projectNotes,.studioPurpose>p){text-shadow:0 1px 5px #10141b,0 1px 18px #10141b}
+.flowEdition .studioIntro>p{padding-block:3px}
+.flowEdition .studioOpening{padding-top:clamp(43px,6.6vw,105px)}
+.flowEdition .projectStory{border:0;position:relative;padding-block:clamp(22px,3.8vw,57px)}
+.flowEdition .projectStory::before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,#f7dcb150 30%,#f7dcb11b 64%,transparent)
+}
+.flowEdition .projectStory:nth-child(2)::before{transform:scaleX(-1)}
+.flowEdition .projectPrint{
+  overflow:visible;outline:none;
+  background:repeating-linear-gradient(90deg,#f7dcb196 0 1px,transparent 1px 4px) top / 100% 1px no-repeat,
+             repeating-linear-gradient(0deg,#f7dcb196 0 1px,transparent 1px 4px) left / 1px 100% no-repeat;
+  padding:0;
+}
+.projectImage{position:absolute;inset:0;overflow:hidden;background:#192129;
+  mask-image:linear-gradient(104deg,transparent 0%,#000 4% 91%,transparent 100%);
+}
+.flowEdition .projectPrint::before,.flowEdition .projectPrint::after{
+  content:"";pointer-events:none;position:absolute;z-index:1;
+  background:radial-gradient(circle,#f7dcb187 0 26%,transparent 30%) 0 0 / 6px 6px;
+}
+.flowEdition .projectPrint::before{width:26%;height:28%;top:-11px;left:-9px;mask-image:linear-gradient(134deg,#000,transparent 61%)}
+.flowEdition .projectPrint::after{width:30%;height:24%;bottom:-10px;right:-8px;mask-image:linear-gradient(-45deg,#000,transparent 65%)}
+.flowEdition .studioPurpose{min-height:clamp(300px,38vw,610px);padding-top:clamp(48px,7vw,100px)}
+.flowEdition .studioPurpose h2{text-shadow:0 3px 25px #10141b}
+@media(max-width:720px){
+  .waveTide{left:-10%;right:-18%;height:30%;background-position:76% 75%;background-size:auto 122%;opacity:.31}
+  .waveMiddle{left:-47%;width:133%;height:42%;background-position:24% 83%;background-size:auto 116%;opacity:.27}
+  .waveReturn{left:-5%;right:-36%;height:36%;background-position:77% 43%;background-size:auto 111%;opacity:.32}
+  .flowEdition .studioPurpose{padding-bottom:85px}
+}
+.flowEdition{margin-top:-38px;padding-top:38px}
+@media(max-width:720px){.flowEdition{margin-top:-22px;padding-top:22px}}
+.flowEdition .studioPurpose::before{display:none}
+@media(min-width:721px){
+  .flowEdition :is(.projectNotes,.studioIntro>p){position:relative;isolation:isolate}
+  .flowEdition :is(.projectNotes,.studioIntro>p)::before{
+    content:"";position:absolute;z-index:-1;pointer-events:none;inset:-25% -7%;
+    background:radial-gradient(ellipse at 42% 52%,#10141bd9 1%,#10141b9c 36%,transparent 73%);
+  }
+}
+@media(max-width:720px){
+  .waveTide{background-position:92% 70%;opacity:.37}
+  .waveReturn{background-position:94% 46%;opacity:.35}
+}
+
+/* Ink runs past the hero boundary; no hard plate edge between two painted sections. */
+.page[data-story-view="home"] .printStage{
+  --plate-frame:calc(var(--plate-h) + var(--plate-header));
+  --plate-spill:clamp(54px,7vw,114px);
+  height:calc(var(--plate-frame) + var(--plate-spill));
+  background-size:max(100vw,calc(var(--plate-frame) * 2.26)) auto;
+  background-position:center top;
+  mask-image:linear-gradient(to bottom,#000 69%,#000e 82%,#0007 93%,transparent);
+}
+.page[data-story-view="home"] .printStage::after{
+  background:linear-gradient(180deg,#10141bd9 1%,#10141bd0 13%,#10141b60 21%,transparent 29% 68%,#10141b32 89%,transparent);
+}
+.page[data-story-view="home"] .printThread{height:var(--plate-frame)}
+.flowEdition::before{
+  mask-image:linear-gradient(to bottom,transparent,#000 6%);
+}
+@media(max-width:720px){
+  .page[data-story-view="home"] .printStage{
+    --plate-frame:clamp(205px,64vw,370px);
+    --plate-spill:clamp(38px,13vw,68px);
+    mask-image:linear-gradient(180deg,transparent,#000 17% 61%,#000b 79%,#0004 92%,transparent);
+  }
+  .page[data-story-view="home"] .printStage::after{
+    background:linear-gradient(180deg,#10141b 2%,transparent 45% 68%,#10141b22 86%,transparent);
+  }
+}
+@media(min-width:721px){
+  .page[data-story-view="home"] .printStage{
+    mask-image:linear-gradient(196deg,#000 69%,#000d 82%,transparent 98%),linear-gradient(to bottom,#000 80%,transparent);
+    mask-composite:intersect;
+  }
+  .flowEdition .waveTide{top:-3%}
+}

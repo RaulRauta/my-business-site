@@ -16,12 +16,57 @@ const printThread = {
   strokeLinecap: "round",
 } as const;
 
+const introduction = {
+  ro: {
+    description: "FlowCraft Studio este un studio independent de design și dezvoltare web. Descoperă cum am lucrat cu Arta în Dar, Zephira Events și AHA Craft Beer.",
+    lead: "Suntem FlowCraft Studio. Facem design și dezvoltare web pentru afaceri și organizații care vor ca site-ul lor să spună ceva despre cine sunt.",
+    discover: "Descoperă studioul",
+    studio: "Studioul",
+    studioTitle: "Design și dezvoltare, în același studio.",
+    studioText: "Construim site-uri de prezentare și magazine online. Ne ocupăm de cum arată, cum se folosesc și ce poți administra singur după lansare.",
+    projects: "Proiectele",
+    projectsTitle: "Trei proiecte. Trei puncte de plecare.",
+    cases: [
+      "Pentru o asociație culturală, am pus în față atelierele, oamenii care le fac posibile și felurile în care te poți implica.",
+      "Pentru o sală de evenimente, am adus fotografiile, meniurile și cererea de disponibilitate în același loc. Îți poți imagina seara înainte să întrebi de o dată.",
+      "Pentru o berărie artizanală, am construit o lume în jurul berilor, cu pădure și lupi, și un magazin cu stoc și comenzi. Cele două fac parte din aceeași experiență.",
+    ],
+    details: "Despre proiect",
+    purpose: "Scopul nostru",
+    purposeTitle: "Povestea există deja.",
+    purposeText: "E în munca pe care o faci zi de zi și în lucrurile pe care le faci altfel. Noi vrem ca oamenii să le poată vedea și online, chiar dacă nu te-au întâlnit încă.",
+    process: "Cum lucrăm",
+    contact: "Scrie-ne",
+  },
+  en: {
+    description: "FlowCraft Studio is an independent web design and development studio. Explore our work with Arta în Dar, Zephira Events and AHA Craft Beer.",
+    lead: "We’re FlowCraft Studio. We design and build websites for businesses and organisations that want their site to feel like them.",
+    discover: "Get to know the studio",
+    studio: "The studio",
+    studioTitle: "Design and development in one studio.",
+    studioText: "We build websites and online shops. We take care of how they look, how they work and what you can manage yourself after launch.",
+    projects: "The projects",
+    projectsTitle: "Three projects. Three starting points.",
+    cases: [
+      "For a cultural nonprofit, we put the workshops, the people who make them possible and the ways to get involved up front.",
+      "For an event venue, we brought photos, menus and availability enquiries together. You can picture the evening before you ask about a date.",
+      "For a craft brewery, we built a world of woodland and wolves around the beers, alongside a shop that manages stock and orders. Both belong to the same experience.",
+    ],
+    details: "About the project",
+    purpose: "Our purpose",
+    purposeTitle: "The story is already there.",
+    purposeText: "It’s in the work you do every day and in the things you do differently. We want people to see those things online, even if they haven’t met you yet.",
+    process: "How we work",
+    contact: "Write to us",
+  },
+} as const;
+
 type Props = { params: Promise<{lang:string}> };
 
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {lang} = await params;
   if (lang !== "ro" && lang !== "en") notFound();
-  return { title: copy[lang].title, description: copy[lang].description, alternates:{canonical:`/${lang}`, languages:{ro:"/ro",en:"/en"}} };
+  return { title: copy[lang].title, description: introduction[lang].description, alternates:{canonical:`/${lang}`, languages:{ro:"/ro",en:"/en"}} };
 }
 
 export default async function StoryHome({params}: Props) {
@@ -29,8 +74,7 @@ export default async function StoryHome({params}: Props) {
   if (lang !== "ro" && lang !== "en") notFound();
   preload("/story-first/matrita.webp", { as: "image", fetchPriority: "high" });
   const t = copy[lang];
-  const moments = [t.people, t.path, t.world];
-  const contact = `/${lang}/contact`;
+  const home = introduction[lang];
   return (
     <div className={styles.page} data-story-home data-story-view="home" data-lang={lang} id="top">
       <a className={styles.skip} href="#content">{t.skip}</a>
@@ -46,81 +90,57 @@ export default async function StoryHome({params}: Props) {
           <div className={styles.heroCopy}>
             <p className={styles.printKicker}>Find your flow</p>
             <h1 id="headline">{t.first}<br/><em>{t.last}</em></h1>
-            <p className={styles.intro}>{t.intro}</p>
+            <p className={styles.intro}>{home.lead}</p>
             <div className={styles.heroActions}>
-              <Link className={styles.printAction} href={`/${lang}/projects`}>{lang === "ro" ? "Vezi proiectele" : "See our work"} <StudioArrow /></Link>
-              <Link className={styles.softButton} href={contact}>{t.contact} <StudioArrow /></Link>
+              <a className={styles.homeLink} href="#studio">{home.discover} <StudioArrow direction="down" /></a>
             </div>
-          </div>
-          <div className={styles.flow}>
-            <ol className={styles.film} aria-label={t.chapterLabel}>
-              {work.map((entry,i) => <li key={entry.id}>
-                <Link className={styles.frame} data-print-project={i} data-print-photo={entry.id} href={`/${lang}/projects#story-${entry.id}`} aria-label={`0${i+1} · ${entry.name} · ${moments[i]}`}>
-                  <Image src={`/story-first/${entry.id}.webp`} alt="" fill style={{objectPosition: "var(--art-focus, 50% 49%)"}} sizes="(max-width: 720px) 32vw, (max-width: 1600px) 33vw, 525px"/>
-                  <span className={styles.frameIndex}>0{i+1}</span>
-                  <span className={styles.frameName}>{entry.name}</span>
-                </Link>
-              </li>)}
-            </ol>
-            <p className={styles.flowFoot}><span>{t.thread}</span><span>{t.independent}</span></p>
           </div>
         </section>
 
-        <div className={styles.printAfter} data-print-after>
-          <section className={styles.homePrinciples} aria-labelledby="principles-title">
-            <div className={styles.printFolio}>
-              <p className={styles.eyebrow}><span />{lang === "ro" ? "Ce construim" : "What we build"}</p>
-              <span aria-hidden="true">01 / 03</span>
+        <div className={`${styles.printAfter} ${styles.flowEdition}`} data-print-after>
+          <div className={styles.flowBackdrop} aria-hidden="true">
+            <i className={styles.waveTide} />
+            <i className={styles.waveMiddle} />
+            <i className={styles.waveReturn} />
+          </div>
+          <section className={`${styles.homeChapter} ${styles.studioOpening}`} id="studio" aria-labelledby="studio-title">
+            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.studio}</p><span aria-hidden="true">01 / 03</span></div>
+            <div className={styles.studioIntro}>
+              <h2 id="studio-title">{home.studioTitle}</h2>
+              <p>{home.studioText}</p>
             </div>
-            <h2 id="principles-title">{lang === "ro" ? "Un site care te ghidează." : "A site that guides you."}</h2>
-            <ol>
-              {(lang === "ro" ? [
-                ["Claritate","Oferta și acțiunile importante se înțeleg din prima, inclusiv pe telefon."],
-                ["Atmosferă","Ritmul, contrastul și interacțiunile au rolul de a face locul sau marca memorabilă."],
-                ["Direcție","Designul duce firesc spre contact, rezervare sau cerere, fără să forțeze pasul."],
-              ] : [
-                ["Clarity","The offer and key actions are clear at a glance, including on mobile."],
-                ["Atmosphere","Rhythm, contrast and interactions help people remember the place or brand."],
-                ["Direction","Design guides people naturally toward contact, a booking or an enquiry."],
-              ]).map(([title, detail], i) => <li className={styles.impression} key={title}>
-                <div className={styles.impressionEdge} aria-hidden="true">
-                  <span>0{i+1}</span><span className={styles.inkSwatch} data-ink-swatch={i} />
+          </section>
+
+          <section className={styles.homeChapter} aria-labelledby="projects-title">
+            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.projects}</p><span aria-hidden="true">02 / 03</span></div>
+            <h2 className={styles.chapterHeading} id="projects-title">{home.projectsTitle}</h2>
+            <ol className={styles.projectStories}>
+              {work.map((entry, i) => <li key={entry.id} className={styles.projectStory}>
+                <figure className={styles.projectPrint} data-project-print={entry.id}>
+                  <div className={styles.projectImage}><Image src={`/story-first/${entry.id}.webp`} alt={entry[lang].alt} fill sizes="(max-width: 720px) 94vw, (max-width: 1600px) 50vw, 750px" /></div>
+                </figure>
+                <div className={styles.projectNotes}>
+                  <p className={styles.projectLabel}><span aria-hidden="true">0{i+1} / </span>{entry[lang].type}</p>
+                  <h3>{entry.name}</h3>
+                  <p>{home.cases[i]}</p>
+                  <Link className={styles.homeLink} href={`/${lang}/projects#story-${entry.id}`} aria-label={`${home.details}: ${entry.name}`}>{home.details} <StudioArrow /></Link>
                 </div>
-                <h3>{title}</h3><p>{detail}</p>
               </li>)}
             </ol>
           </section>
 
-          <section className={styles.approach} id="approach" aria-labelledby="approach-title">
-            <div className={styles.approachInner}>
-              <div className={styles.printMethod}>
-                <div className={styles.printFolio}><p className={styles.eyebrow}><span />{lang === "ro" ? "Cum lucrăm" : "How we work"}</p><span aria-hidden="true">02 / 03</span></div>
-                <h2 id="approach-title">{t.methodTitle}<br/><em>{t.methodItalic}</em></h2>
-                <Link href={`/${lang}/services`} className={styles.printAction}>{t.stepsLink} <span className={styles.printArrow} aria-hidden="true" /></Link>
-                <div className={styles.imprint} data-print-imprint aria-hidden="true">
-                  <svg viewBox="0 0 960 560" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false" data-motion-trace>
-                    <path data-motion-ink pathLength="1" d="M22 448 C163 482 242 340 384 289 C554 216 568 111 736 119 C876 128 802 251 718 195 C655 153 723 92 816 84 C865 80 898 65 938 29" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-                  </svg>
-                </div>
-              </div>
-              <ol>
-                {t.steps.map(([title, detail], i) => <li key={title}><span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{detail}</p></div></li>)}
-              </ol>
+          <section className={`${styles.homeChapter} ${styles.studioPurpose}`} aria-labelledby="purpose-title">
+            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.purpose}</p><span aria-hidden="true">03 / 03</span></div>
+            <h2 id="purpose-title">{home.purposeTitle}</h2>
+            <p>{home.purposeText}</p>
+            <div className={styles.purposeLinks}>
+              <Link className={styles.homeLink} href={`/${lang}/process`}>{home.process} <StudioArrow /></Link>
+              <Link className={styles.homeLink} href={`/${lang}/contact`}>{home.contact} <StudioArrow /></Link>
             </div>
-          </section>
-          <section className={styles.end} id="next-story" aria-labelledby="contact-title">
-            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{lang === "ro" ? "Următoarea poveste" : "The next story"}</p><span aria-hidden="true">03 / 03</span></div>
-            <h2 id="contact-title">{t.close} <em>{t.closeItalic}</em></h2>
-            <p className={styles.printInvite}>{lang === "ro" ? "Găsim o direcție clară pentru un site care le vorbește clienților tăi." : "We’ll find a clear direction for a website that speaks to your customers."}</p>
-            <Link className={styles.printSeal} href={contact}>{t.contact} <span className={styles.printArrow} aria-hidden="true" /></Link>
-            <svg className={styles.printSignature} viewBox="0 0 820 400" fill="none" aria-hidden="true" focusable="false" data-motion-trace>
-              <path data-motion-ink pathLength="1" d="M817 46 C693 -11 582 19 550 105 C513 192 633 252 669 175 C704 103 598 91 542 164 C482 227 440 328 302 336 C199 344 163 295 102 329 C63 350 51 366 7 367" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-              <circle cx="7" cy="367" r="3" fill="currentColor" />
-            </svg>
           </section>
         </div>
       </main>
-      <StoryFooter lang={lang} showInvitation={false} />
+      <StoryFooter lang={lang} showInvitation={false} strapline={lang === "ro" ? "Studio independent de design și dezvoltare web." : "Independent web design and development studio."} />
     </div>
   );
 }
