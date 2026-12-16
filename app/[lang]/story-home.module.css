@@ -812,3 +812,28 @@
     animation:none;
   }
 }
+
+/* Motion belongs to the ink alone. Each fold settles once as it comes into view. */
+@keyframes home-engraving-opening{
+  0%,100%{background-position:center top}
+  48%{background-position:calc(50% + var(--opening-ink-shift, 11px)) top}
+}
+@keyframes home-engraving-fold{
+  0%,100%{translate:0 0;filter:brightness(1)}
+  52%{translate:var(--fold-shift, 14px) var(--fold-lift, -7px);filter:brightness(1.16)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .page[data-story-view="home"] .printStage{
+    animation:home-engraving-opening 4.7s cubic-bezier(.42,0,.48,1) .18s both;
+  }
+  .flowBackdrop>i[data-motion-arrived]{
+    animation:home-engraving-fold var(--fold-time,4.35s) cubic-bezier(.39,0,.57,1) both;
+  }
+  .waveMiddle{--fold-shift:-16px;--fold-lift:-9px;--fold-time:4.7s}
+  .waveReturn{--fold-shift:12px;--fold-lift:-6px;--fold-time:4.55s}
+  @media(max-width:720px){
+    .page[data-story-view="home"] .printStage{--opening-ink-shift:7px}
+    .flowBackdrop>i{--fold-shift:8px;--fold-lift:-4px}
+    .flowBackdrop .waveMiddle{--fold-shift:-8px}
+  }
+}

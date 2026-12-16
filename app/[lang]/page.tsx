@@ -117,9 +117,9 @@ export default async function StoryHome({params}: Props) {
 
         <div className={`${styles.printAfter} ${styles.flowEdition}`} data-print-after>
           <div className={styles.flowBackdrop} aria-hidden="true">
-            <i className={styles.waveTide} />
-            <i className={styles.waveMiddle} />
-            <i className={styles.waveReturn} />
+            <i className={styles.waveTide} data-motion-trace />
+            <i className={styles.waveMiddle} data-motion-trace />
+            <i className={styles.waveReturn} data-motion-trace />
           </div>
           <section className={`${styles.homeChapter} ${styles.studioOpening}`} id="studio" aria-labelledby="studio-title">
             <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.studio}</p><span aria-hidden="true">01 / 03</span></div>
