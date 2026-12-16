@@ -77,26 +77,24 @@ export default function ServicesPackages({
         {packages.map((pack) => (
           <button
             key={pack.id}
+            data-package-trigger={pack.id}
             type="button"
             onClick={() => openPackage(pack)}
-            className={`group relative flex min-h-130 flex-col overflow-hidden rounded-3xl border p-7 text-left backdrop-blur-xl transition duration-500 hover:-translate-y-1.5 hover:scale-[1.005] focus:outline-none focus:ring-2 focus:ring-emerald-400/45 ${
+            className={`group relative flex min-w-0 flex-col overflow-hidden rounded-xl border p-5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/65 sm:p-7 ${
               pack.featured
-                ? "border-emerald-400/30 bg-emerald-400/8 shadow-[0_0_76px_rgba(52,211,153,0.12)] hover:border-emerald-400/38 hover:shadow-[0_0_92px_rgba(52,211,153,0.16)]"
-                : pack.id === "custom"
-                  ? "border-cyan-400/18 bg-cyan-400/7 shadow-[0_0_66px_rgba(34,211,238,0.08)] hover:border-cyan-300/32 hover:shadow-[0_0_80px_rgba(34,211,238,0.12)]"
-                  : "border-emerald-400/12 bg-emerald-400/5 shadow-[0_0_66px_rgba(52,211,153,0.06)] hover:border-emerald-400/26 hover:shadow-[0_0_70px_rgba(52,211,153,0.1)]"
+                ? "border-[#5bb397] bg-[#102c2f] hover:border-emerald-300"
+                : "border-[#345650] bg-[#0b1c25] hover:border-emerald-400/70"
             }`}
           >
-            <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(52,211,153,0.08),transparent_34%),radial-gradient(circle_at_85%_80%,rgba(34,211,238,0.055),transparent_38%)] opacity-60 transition group-hover:opacity-90" />
-            <span className="pointer-events-none absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent via-white/30 to-transparent opacity-45" />
+            <span className="pointer-events-none absolute inset-x-7 top-0 h-px bg-emerald-300/50" />
 
-            <span className="relative z-10 flex items-center justify-between gap-4">
+            <span className="relative z-10 flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.24em] text-zinc-300">
                 {pack.eyebrow}
               </span>
 
               {pack.featured && (
-                <span className="rounded-full bg-emerald-400 px-4 py-1.5 text-xs font-black uppercase tracking-[0.2em] text-black shadow-[0_0_20px_rgba(52,211,153,0.22)]">
+                <span className="rounded-full bg-emerald-400 px-4 py-1.5 text-xs font-black uppercase tracking-[0.2em] text-black">
                   {copy.mostPopular}
                 </span>
               )}
@@ -107,7 +105,7 @@ export default function ServicesPackages({
                 {pack.name}
               </span>
 
-              <span className="mt-5 block text-sm uppercase tracking-[0.25em] text-zinc-500">
+              <span className="mt-5 block text-sm uppercase tracking-[0.25em] text-zinc-400">
                 {pack.id === "custom" ? copy.customPricing : copy.startingFrom}
               </span>
 
@@ -136,7 +134,7 @@ export default function ServicesPackages({
               <span
                 className={`block rounded-full px-6 py-3 text-center font-semibold transition ${
                   pack.featured
-                    ? "bg-emerald-400 text-black shadow-[0_0_26px_rgba(52,211,153,0.16)] group-hover:bg-emerald-300"
+                    ? "bg-emerald-400 text-black group-hover:bg-emerald-300"
                     : "border border-white/10 bg-white/4 text-white group-hover:border-emerald-400/22 group-hover:bg-white/8"
                 }`}
               >
@@ -147,17 +145,16 @@ export default function ServicesPackages({
         ))}
       </div>
 
-      <p className="mt-5 text-sm leading-6 text-zinc-500">{copy.note}</p>
+      <p className="mt-5 text-sm leading-6 text-zinc-400">{copy.note}</p>
 
       <ModalShell
         isOpen={Boolean(selectedPackage)}
         onClose={closePackage}
         labelledBy="service-package-modal-title"
-        className="max-w-2xl border border-emerald-400/18 bg-[#071824]/95 p-5 shadow-[0_0_90px_rgba(52,211,153,0.13)] sm:p-8"
+        className="max-w-2xl border border-emerald-400/18 bg-[#071824]/95 p-5 sm:p-8"
       >
         {selectedPackage && (
           <>
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(52,211,153,0.09),transparent_34%),radial-gradient(circle_at_90%_25%,rgba(34,211,238,0.07),transparent_36%)]" />
 
               <div className="relative z-10">
                 <div className="flex items-start justify-between gap-4">
@@ -194,7 +191,7 @@ export default function ServicesPackages({
                     </p>
 
                     <div className="mt-6 rounded-2xl border border-white/10 bg-white/4 p-5">
-                      <p className="text-xs uppercase tracking-[0.25em] text-zinc-500">
+                      <p className="text-xs uppercase tracking-[0.25em] text-zinc-400">
                         {copy.timeline}
                       </p>
                       <p className="mt-2 text-2xl font-bold text-white">
@@ -242,7 +239,7 @@ export default function ServicesPackages({
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Link
                     href={`/${lang}/contact?package=${selectedPackage.id}&source=services`}
-                    className="rounded-full bg-emerald-400 px-7 py-3 text-center font-semibold text-black shadow-[0_0_28px_rgba(52,211,153,0.14)] transition hover:bg-emerald-300"
+                    className="rounded-full bg-emerald-400 px-7 py-3 text-center font-semibold text-black transition hover:bg-emerald-300"
                   >
                     {copy.startProject}
                   </Link>

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import PageReveal from "@/components/PageReveal";
+import StoryHeader from "../story-header";
+import StoryFooter from "../story-footer";
+import shared from "../story-home.module.css";
+import styles from "./services.module.css";
 import ServicesPackages, {
   type ServicePackage,
 } from "@/components/ServicesPackages";
@@ -501,178 +502,92 @@ export default async function ServicesPage({
   }[lang];
 
   return (
-    <>
-      <Navbar lang={lang} />
-
-      <PageReveal>
-        <main className="px-6 py-24">
-          <section className="mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-400">
-                {t.badge}
-              </p>
-
-              <h1 className="mt-5 max-w-5xl text-4xl font-bold tracking-tight text-white md:text-6xl">
-                {t.title}
-              </h1>
-
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
-                {t.subtitle}
-              </p>
-
-              <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-                <Link
-                  href={`/${lang}/contact`}
-                  className="rounded-full bg-emerald-400 px-7 py-3 text-center font-semibold text-black shadow-[0_0_24px_rgba(52,211,153,0.16)] transition duration-300 hover:bg-emerald-300 hover:shadow-[0_0_34px_rgba(52,211,153,0.24)]"
-                >
-                  {t.cta}
-                </Link>
-
-                <Link
-                  href={`/${lang}/process`}
-                  className="rounded-full border border-white/10 bg-white/4 px-7 py-3 text-center font-semibold text-white transition hover:border-emerald-400/40 hover:bg-white/8"
-                >
-                  {t.secondary}
-                </Link>
-              </div>
-            </div>
-
-            <div className="relative overflow-hidden rounded-3xl border border-emerald-400/12 bg-emerald-400/5 p-7 shadow-[0_0_48px_rgba(52,211,153,0.07)] backdrop-blur-xl">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(52,211,153,0.18),transparent_35%),radial-gradient(circle_at_80%_80%,rgba(34,211,238,0.12),transparent_38%)]" />
-              <div className="relative">
-                <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-400">
-                  {t.heroNote}
-                </p>
-
-                <p className="mt-5 text-3xl font-bold tracking-tight text-white">
-                  FlowCraftStudio
-                </p>
-
-                <p className="mt-4 leading-7 text-zinc-400">
-                  {lang === "ro"
-                    ? "Strategie, structură, design și dezvoltare într-un flow coerent, construit pentru business-uri care vor să pară mai clare și mai serioase online."
-                    : "Strategy, structure, design and development in one coherent flow, built for businesses that want to feel clearer and more established online."}
-                </p>
-              </div>
+    <div className={shared.page} data-story-home data-story-view="services" data-lang={lang} id="top">
+      <a className={shared.skip} href="#content">{lang === "ro" ? "Sari la conținut" : "Skip to content"}</a>
+      <StoryHeader lang={lang} section="services" />
+      <main className={styles.main} id="content" tabIndex={-1}>
+        <section className={styles.hero} aria-labelledby="headline">
+          <div>
+            <p className={shared.eyebrow}><span />{t.badge}</p>
+            <h1 id="headline">{t.title}</h1>
+            <p className={styles.lead}>{t.subtitle}</p>
+            <div className={styles.actions}>
+              <Link href={`/${lang}/contact`} className={shared.button}>{t.cta}</Link>
+              <Link href={`/${lang}/process`} className={shared.textLink}>{t.secondary}</Link>
             </div>
           </div>
+          <div className={styles.signal}>
+            <p className={shared.eyebrow}><span />{t.heroNote}</p>
+            <p className={styles.signalTitle}>FlowCraftStudio</p>
+            <p>{lang === "ro"
+              ? "Strategie, structură, design și dezvoltare într-un flow coerent, construit pentru business-uri care vor să pară mai clare și mai serioase online."
+              : "Strategy, structure, design and development in one coherent flow, built for businesses that want to feel clearer and more established online."}</p>
+            <svg data-motion-trace viewBox="0 0 310 38" width="310" height="38" aria-hidden="true" fill="none">
+              <path data-motion-ink pathLength="1" d="M1 34h80l30-26h92l24 15h79M1 25h75l30-26" stroke="currentColor" />
+              <circle cx="306" cy="23" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+        </section>
 
-          <ServicesPackages
-            lang={lang}
-            packages={t.packages.items}
-            copy={t.packages}
-          />
+        <ServicesPackages lang={lang} packages={t.packages.items} copy={t.packages} />
 
-          <section className="mt-24">
-            <div className="max-w-3xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-400">
-                {t.why.badge}
-              </p>
+        <section className={styles.chapter} aria-labelledby="service-why">
+          <div className={styles.chapterHead}>
+            <p className={shared.eyebrow}><span />{t.why.badge}</p>
+            <h2 id="service-why">{t.why.title}</h2>
+            <p>{t.why.text}</p>
+          </div>
+          <div className={styles.entries}>
+            {t.why.items.map((item, index) => (
+              <article key={item.title}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">
-                {t.why.title}
-              </h2>
+        <section className={styles.chapter} aria-labelledby="service-process">
+          <div className={styles.chapterHead}>
+            <p className={shared.eyebrow}><span />{t.process.badge}</p>
+            <h2 id="service-process">{t.process.title}</h2>
+          </div>
+          <ol className={styles.steps}>
+            {t.process.steps.map((step) => (
+              <li key={step.step}>
+                <span>{step.step}</span>
+                <div><h3>{step.title}</h3><p>{step.text}</p></div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-              <p className="mt-5 leading-7 text-zinc-400">{t.why.text}</p>
-            </div>
+        <section className={styles.chapter} aria-labelledby="service-list">
+          <div className={styles.chapterHead}>
+            <p className={shared.eyebrow}><span />{t.services.badge}</p>
+            <h2 id="service-list">{t.services.title}</h2>
+            <p>{t.services.text}</p>
+          </div>
+          <div className={styles.entries}>
+            {t.services.items.map((service, index) => (
+              <article key={service.title}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{service.title}</h3><p>{service.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {t.why.items.map((item) => (
-                <article
-                  key={item.title}
-                  className="rounded-3xl border border-emerald-400/10 bg-emerald-400/5 p-6 shadow-[0_0_32px_rgba(52,211,153,0.045)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-emerald-400/24 hover:shadow-[0_0_44px_rgba(52,211,153,0.08)]"
-                >
-                  <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-400 ring-1 ring-emerald-400/20">
-                    ✓
-                  </div>
-                  <h3 className="text-xl font-bold text-white">{item.title}</h3>
-                  <p className="mt-3 leading-7 text-zinc-400">{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="mt-24 overflow-hidden rounded-3xl border border-emerald-400/12 bg-emerald-400/5 p-7 shadow-[0_0_52px_rgba(52,211,153,0.07)] backdrop-blur-xl md:p-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-400">
-              {t.process.badge}
-            </p>
-
-            <h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-white md:text-5xl">
-              {t.process.title}
-            </h2>
-
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {t.process.steps.map((step) => (
-                <article
-                  key={step.step}
-                  className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/4 p-6"
-                >
-                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(52,211,153,0.12),transparent_34%)]" />
-                  <div className="relative">
-                    <p className="text-sm font-black text-emerald-400">
-                      {step.step}
-                    </p>
-                    <h3 className="mt-4 text-xl font-bold text-white">
-                      {step.title}
-                    </h3>
-                    <p className="mt-3 leading-7 text-zinc-400">{step.text}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="mt-24">
-            <div className="max-w-3xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-400">
-                {t.services.badge}
-              </p>
-
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">
-                {t.services.title}
-              </h2>
-
-              <p className="mt-5 leading-7 text-zinc-400">{t.services.text}</p>
-            </div>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {t.services.items.map((service) => (
-                <article
-                  key={service.title}
-                  className="group rounded-3xl border border-cyan-300/10 bg-cyan-300/5 p-7 shadow-[0_0_30px_rgba(34,211,238,0.045)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-emerald-400/24 hover:shadow-[0_0_40px_rgba(52,211,153,0.08)]"
-                >
-                  <div className="mb-6 h-10 w-10 rounded-2xl bg-emerald-400/10 shadow-[0_0_25px_rgba(52,211,153,0.12)] ring-1 ring-emerald-400/20 transition group-hover:bg-emerald-400/20" />
-                  <h3 className="text-xl font-semibold tracking-tight text-white">
-                    {service.title}
-                  </h3>
-                  <p className="mt-4 leading-7 text-zinc-400">{service.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="mt-24 rounded-3xl border border-emerald-400/12 bg-emerald-400/5 p-8 shadow-[0_0_52px_rgba(52,211,153,0.07)] backdrop-blur-xl md:p-10">
-            <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-white md:text-4xl">
-              {t.final.title}
-            </h2>
-
-            <p className="mt-4 max-w-2xl leading-7 text-zinc-400">
-              {t.final.text}
-            </p>
-
-            <Link
-              href={`/${lang}/contact`}
-              className="mt-8 inline-block rounded-full bg-emerald-400 px-7 py-3 font-semibold text-black shadow-[0_0_24px_rgba(52,211,153,0.16)] transition duration-300 hover:bg-emerald-300 hover:shadow-[0_0_36px_rgba(52,211,153,0.24)]"
-            >
-              {t.cta}
-            </Link>
-          </section>
-          </section>
-        </main>
-      </PageReveal>
-
-      <Footer lang={lang} />
-    </>
+        <section className={styles.chapter} aria-labelledby="service-next">
+          <div className={styles.chapterHead}>
+            <h2 id="service-next">{t.final.title}</h2>
+            <p>{t.final.text}</p>
+          </div>
+          <div className={styles.actions}><Link href={`/${lang}/contact`} className={shared.button}>{t.cta}</Link></div>
+        </section>
+      </main>
+      <StoryFooter lang={lang} />
+    </div>
   );
 }

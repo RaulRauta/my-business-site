@@ -1,0 +1,61 @@
+/* Text printed in the quiet space of the page artwork, not a separate bar. */
+.header{
+  --tab-green:#a9ed9e;--tab-cream:#fff0d6;--tab-muted:#ded4c1;
+  --navigation-pad:var(--pad,clamp(20px,5vw,86px));
+  position:relative;z-index:2;isolation:isolate;width:min(100%,1600px);margin-inline:auto;
+  padding-inline:var(--navigation-pad);height:var(--studio-header-h,83px);
+  display:grid;grid-template-columns:minmax(155px,1fr) minmax(263px,422px) auto;
+  align-items:start;gap:clamp(16px,4.2vw,65px);color:var(--tab-cream);
+}
+.header a{min-height:44px;text-decoration:none}
+.header a:focus-visible{outline:2px solid var(--tab-green);outline-offset:3px}
+.header .brand{
+  justify-self:start;margin-top:13px;
+  display:inline-flex;align-items:center;gap:9px;white-space:nowrap;line-height:1;
+  color:var(--tab-cream);font-weight:860;font-size:20px;letter-spacing:-.056em;
+}
+.mark{width:33px;height:34px;display:grid;place-items:center;flex:none}
+.mark img{width:24px;height:28px;display:block;object-fit:contain}
+.wordmark small{display:block;color:var(--tab-green);font-size:8px;font-weight:780;letter-spacing:.24em;margin-top:5px}
+.nav,.actions{display:flex;align-items:center;margin-top:14px;min-width:0}
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+.nav a,.actions a{display:inline-flex;align-items:center;justify-content:center;position:relative}
+.header .nav a{
+  color:var(--tab-muted);white-space:nowrap;font-size:13px;font-weight:760;
+  text-shadow:0 1px 5px #10141b;
+}
+.header .nav a:hover,.header .nav a:focus-visible,.header .nav a[aria-current="page"]{color:var(--tab-cream)}
+/* A small ink offset reads as part of the typography, without a rule across the page. */
+.header .nav a[aria-current="page"]{
+  color:var(--tab-green);text-decoration:underline;text-underline-offset:.42em;
+  text-decoration-color:#aae293b3;text-decoration-thickness:1px;
+}
+.actions{justify-content:end;gap:13px;white-space:nowrap;text-shadow:0 1px 5px #10141b,0 0 11px #10141b}
+.actions .language{
+  min-width:38px;letter-spacing:.14em;color:var(--tab-muted);font-size:11px;font-weight:750;
+}
+.actions .language:hover{text-decoration:underline;text-underline-offset:4px}
+.actions .contact{
+  color:var(--tab-green);gap:8px;font-size:13px;font-weight:810;
+  text-shadow:0 1px 4px #10141b;
+}
+.actions .contact:hover,.actions .contact:focus-visible,.actions .contact[aria-current="page"]{
+  text-decoration:underline;text-underline-offset:5px
+}
+.shortLabel{display:none}
+@media(max-width:860px){.header{gap:9px}.nav{gap:3px}.actions{gap:4px}}
+@media(max-width:720px){
+  .header{height:var(--studio-header-h,104px);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:48px 46px;gap:0 9px;padding-top:5px}
+  .header .brand{margin-top:0;font-size:18px;gap:6px}
+  .mark{width:27px}
+  .mark img{width:21px;height:25px}
+  .actions{grid-column:2;grid-row:1;margin-top:0;gap:8px}
+  .actions .language{min-width:35px}
+  .nav{grid-column:1/-1;grid-row:2;margin-top:0;height:46px}
+  .header .nav a{font-size:clamp(11px,3.15vw,13px)}
+}
+@media(max-width:405px){
+  .wideLabel{display:none}
+  .shortLabel{display:inline}
+  .actions .contact{font-size:12px}
+}

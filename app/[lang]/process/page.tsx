@@ -1,7 +1,9 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import PageReveal from "@/components/PageReveal";
+import StoryHeader from "../story-header";
+import StoryFooter from "../story-footer";
+import styles from "../story-home.module.css";
+import process from "./process.module.css";
+import { notFound } from "next/navigation";
 
 type Lang = "ro" | "en";
 
@@ -29,6 +31,7 @@ export default async function ProcessPage({
   params: Promise<{ lang: Lang }>;
 }) {
   const { lang } = await params;
+  if (lang !== "ro" && lang !== "en") notFound();
 
   const t = {
     ro: {
@@ -360,242 +363,101 @@ export default async function ProcessPage({
     },
   }[lang];
 
+  const isRo = lang === "ro";
+  const actions = (primary: string, secondary: string) => (
+    <div className={process.actions}>
+      <Link href={`/${lang}/contact`} className={styles.button}>{primary} <span aria-hidden="true">↗</span></Link>
+      <Link href={`/${lang}/projects`} className={styles.textLink}>{secondary} <span aria-hidden="true">↗</span></Link>
+    </div>
+  );
+
   return (
-    <>
-      <Navbar lang={lang} />
-
-      <PageReveal>
-        <main className="px-6 py-24">
-          <section className="mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-400">
-                {t.badge}
-              </p>
-
-              <h1 className="mt-5 max-w-5xl text-4xl font-bold tracking-tight text-white md:text-6xl">
-                {t.title}
-              </h1>
-
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
-                {t.subtitle}
-              </p>
-
-              <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-                <Link
-                  href={`/${lang}/contact`}
-                  className="rounded-full bg-emerald-400 px-7 py-3 text-center font-semibold text-black shadow-[0_0_24px_rgba(52,211,153,0.16)] transition duration-300 hover:bg-emerald-300 hover:shadow-[0_0_34px_rgba(52,211,153,0.24)]"
-                >
-                  {t.cta}
-                </Link>
-
-                <Link
-                  href={`/${lang}/projects`}
-                  className="rounded-full border border-white/10 bg-white/4 px-7 py-3 text-center font-semibold text-white transition hover:border-emerald-400/40 hover:bg-white/8"
-                >
-                  {t.secondary}
-                </Link>
-              </div>
-            </div>
-
-            <div className="relative overflow-hidden rounded-3xl border border-emerald-400/12 bg-emerald-400/5 p-7 shadow-[0_0_52px_rgba(52,211,153,0.07)] backdrop-blur-xl">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(52,211,153,0.18),transparent_35%),radial-gradient(circle_at_85%_80%,rgba(34,211,238,0.12),transparent_40%)]" />
-              <div className="relative">
-                <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-400">
-                  {t.studioCard.badge}
-                </p>
-
-                <h2 className="mt-4 text-3xl font-bold tracking-tight text-white">
-                  {t.studioCard.title}
-                </h2>
-
-                <p className="mt-4 leading-7 text-zinc-400">
-                  {t.studioCard.text}
-                </p>
-
-                <div className="mt-7 grid grid-cols-2 gap-3">
-                  {t.studioCard.items.map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-2xl border border-white/10 bg-white/4 px-4 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-300"
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+    <div className={styles.page} data-story-home data-story-view="process" data-lang={lang} id="top">
+      <a href="#content" className={styles.skip}>{isRo ? "Sari la conținut" : "Skip to content"}</a>
+      <StoryHeader lang={lang} section="process" />
+      <main className={process.main} id="content" tabIndex={-1}>
+        <section className={process.hero} aria-labelledby="process-title">
+          <div>
+            <p className={styles.eyebrow}><span />{t.badge}</p>
+            <h1 id="process-title">{t.title}</h1>
+            <p className={process.lead}>{t.subtitle}</p>
+            {actions(t.cta,t.secondary)}
           </div>
+          <div className={process.instrument}>
+            <p className={styles.eyebrow}><span />{t.studioCard.badge}</p>
+            <h2>{t.studioCard.title}</h2>
+            <p>{t.studioCard.text}</p>
+            <ul className={process.ports}>
+              {t.studioCard.items.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+        </section>
 
-          <section className="mt-24 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-400">
-                {t.intro.badge}
-              </p>
+        <section className={process.band}>
+          <div>
+            <p className={styles.eyebrow}><span />{t.intro.badge}</p>
+            <h2>{t.intro.title}</h2>
+          </div>
+          <div>
+            <p>{t.intro.text}</p>
+            <ul className={process.checks}>
+              {t.intro.highlights.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+        </section>
 
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">
-                {t.intro.title}
-              </h2>
-            </div>
+        <section className={process.journey} aria-labelledby="journey-title">
+          <p className={styles.eyebrow}><span />{t.journey.badge}</p>
+          <h2 id="journey-title">{t.journey.title}</h2>
+          <p className={process.lead}>{t.journey.text}</p>
+          <nav aria-label={isRo ? "Etapele proiectului" : "Project stages"}>
+            <ol className={process.map}>
+              {t.journey.steps.map(step => <li key={step.number}>
+                <a href={`#process-step-${step.number}`}><span aria-hidden="true">{step.number}</span>{step.title}</a>
+              </li>)}
+            </ol>
+          </nav>
+          <ol className={process.route} data-motion-track>
+            {t.journey.steps.map(step => <li className={process.stop} data-motion-stop key={step.number} id={`process-step-${step.number}`}>
+              <span className={process.node} aria-hidden="true">{step.number}</span>
+              <article>
+                <p className={styles.eyebrow}>{step.kicker}</p>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+                <ul className={process.points}>{step.points.map(point => <li key={point}>{point}</li>)}</ul>
+              </article>
+            </li>)}
+          </ol>
+        </section>
 
-            <div className="rounded-3xl border border-cyan-300/12 bg-cyan-300/5 p-7 shadow-[0_0_70px_rgba(34,211,238,0.07)] backdrop-blur-xl">
-              <p className="text-lg leading-8 text-zinc-300">{t.intro.text}</p>
+        <section className={process.entries}>
+          <p className={styles.eyebrow}><span />{t.expectations.badge}</p>
+          <h2>{t.expectations.title}</h2>
+          <div className={process.grid}>
+            {t.expectations.items.map((item,index) => <article key={item.title}>
+              <span aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
+              <h3>{item.title}</h3><p>{item.text}</p>
+            </article>)}
+          </div>
+        </section>
 
-              <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                {t.intro.highlights.map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-2xl border border-white/10 bg-white/4 px-5 py-4 text-zinc-300"
-                  >
-                    <span className="mr-3 text-emerald-400">✓</span>
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+        <section className={process.band}>
+          <div>
+            <p className={styles.eyebrow}><span />{t.why.badge}</p>
+            <h2>{t.why.title}</h2><p>{t.why.text}</p>
+          </div>
+          <div className={process.principles}>
+            {t.why.principles.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}
+          </div>
+        </section>
 
-          <section className="mt-24">
-            <div className="max-w-3xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-400">
-                {t.journey.badge}
-              </p>
-
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">
-                {t.journey.title}
-              </h2>
-
-              <p className="mt-5 leading-7 text-zinc-400">{t.journey.text}</p>
-            </div>
-
-            <div className="relative mt-14">
-              <div className="pointer-events-none absolute left-5 top-0 hidden h-full w-px bg-linear-to-b from-emerald-400/0 via-emerald-400/40 to-emerald-400/0 md:block" />
-
-              <div className="grid gap-6">
-                {t.journey.steps.map((step, index) => (
-                  <article
-                    key={step.number}
-                    className={`group relative grid gap-6 rounded-3xl border border-emerald-400/10 bg-emerald-400/5 p-6 shadow-[0_0_36px_rgba(52,211,153,0.045)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-emerald-400/24 hover:shadow-[0_0_52px_rgba(52,211,153,0.08)] md:grid-cols-[96px_1fr] ${
-                      index % 2 === 1 ? "lg:ml-16" : "lg:mr-16"
-                    }`}
-                  >
-                    <div>
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/25 bg-emerald-400/10 text-lg font-black text-emerald-300 shadow-[0_0_28px_rgba(52,211,153,0.16)]">
-                        {step.number}
-                      </div>
-                    </div>
-
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-emerald-400">
-                        {step.kicker}
-                      </p>
-
-                      <h3 className="mt-3 text-2xl font-bold tracking-tight text-white">
-                        {step.title}
-                      </h3>
-
-                      <p className="mt-3 max-w-3xl leading-7 text-zinc-400">
-                        {step.text}
-                      </p>
-
-                      <div className="mt-6 flex flex-wrap gap-2">
-                        {step.points.map((point) => (
-                          <span
-                            key={point}
-                            className="rounded-full border border-white/10 bg-white/4 px-4 py-2 text-sm text-zinc-300"
-                          >
-                            {point}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className="mt-24">
-            <div className="max-w-3xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-400">
-                {t.expectations.badge}
-              </p>
-
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">
-                {t.expectations.title}
-              </h2>
-            </div>
-
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {t.expectations.items.map((item) => (
-                <article
-                  key={item.title}
-                  className="rounded-3xl border border-cyan-300/10 bg-cyan-300/5 p-6 shadow-[0_0_30px_rgba(34,211,238,0.045)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-emerald-400/24 hover:shadow-[0_0_44px_rgba(52,211,153,0.08)]"
-                >
-                  <div className="mb-5 h-10 w-10 rounded-2xl bg-emerald-400/10 ring-1 ring-emerald-400/20" />
-                  <h3 className="text-xl font-bold text-white">{item.title}</h3>
-                  <p className="mt-3 leading-7 text-zinc-400">{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="mt-24 grid gap-8 overflow-hidden rounded-3xl border border-emerald-400/12 bg-emerald-400/5 p-7 shadow-[0_0_58px_rgba(52,211,153,0.07)] backdrop-blur-xl md:p-10 lg:grid-cols-[0.85fr_1.15fr]">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-400">
-                {t.why.badge}
-              </p>
-
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">
-                {t.why.title}
-              </h2>
-
-              <p className="mt-5 leading-8 text-zinc-400">{t.why.text}</p>
-            </div>
-
-            <div className="grid gap-4">
-              {t.why.principles.map((item) => (
-                <article
-                  key={item.title}
-                  className="rounded-3xl border border-white/10 bg-white/4 p-5"
-                >
-                  <h3 className="text-xl font-bold text-white">{item.title}</h3>
-                  <p className="mt-3 leading-7 text-zinc-400">{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="mt-24 rounded-3xl border border-emerald-400/12 bg-emerald-400/5 p-8 shadow-[0_0_52px_rgba(52,211,153,0.07)] backdrop-blur-xl md:p-10">
-            <h2 className="max-w-3xl text-3xl font-bold tracking-tight text-white md:text-5xl">
-              {t.final.title}
-            </h2>
-
-            <p className="mt-5 max-w-2xl leading-7 text-zinc-400">
-              {t.final.text}
-            </p>
-
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <Link
-                href={`/${lang}/contact`}
-                className="rounded-full bg-emerald-400 px-7 py-3 text-center font-semibold text-black shadow-[0_0_24px_rgba(52,211,153,0.16)] transition duration-300 hover:bg-emerald-300 hover:shadow-[0_0_36px_rgba(52,211,153,0.24)]"
-              >
-                {t.final.primary}
-              </Link>
-
-              <Link
-                href={`/${lang}/projects`}
-                className="rounded-full border border-white/10 bg-white/4 px-7 py-3 text-center font-semibold text-white transition hover:border-emerald-400/40 hover:bg-white/8"
-              >
-                {t.final.secondary}
-              </Link>
-            </div>
-          </section>
-          </section>
-        </main>
-      </PageReveal>
-
-      <Footer lang={lang} />
-    </>
+        <section className={process.end}>
+          <h2>{t.final.title}</h2>
+          <p>{t.final.text}</p>
+          {actions(t.final.primary,t.final.secondary)}
+        </section>
+      </main>
+      <StoryFooter lang={lang} />
+    </div>
   );
 }
