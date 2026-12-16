@@ -16,6 +16,44 @@ const printThread = {
   strokeLinecap: "round",
 } as const;
 
+const breezePaths = {
+  opening: [
+    "M18 685 C226 546 400 680 563 552 C731 418 791 386 947 409 C1125 437 1282 463 1450 259 C1512 185 1571 159 1635 152",
+    "M197 712 C378 682 499 705 660 568 C820 425 895 463 1054 469 C1210 478 1382 444 1507 313 C1565 251 1618 222 1651 220",
+    "M646 553 C798 386 910 375 1040 402 C1210 432 1288 401 1408 288 C1495 207 1568 120 1617 122",
+  ],
+  tide: ["M92 456 C260 447 356 385 465 299 C591 199 699 162 884 82", "M247 506 C405 465 513 398 629 316 C749 229 849 186 1002 126"],
+  middle: ["M20 474 C201 448 318 348 476 265 C642 177 810 178 1010 43", "M55 516 C286 481 361 397 515 313 C670 230 816 211 951 137"],
+  return: ["M206 502 C411 480 525 404 600 326 C745 177 810 158 1012 85", "M285 542 C445 496 560 430 656 345 C768 246 863 220 1009 179"],
+} as const;
+
+function WaveSparks({ paths, count = 5 }: { paths: readonly string[]; count?: number }) {
+  return (
+    <g className={styles.waveSparks} data-wave-sparks aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => {
+        const duration = `${6.1 + (i % 3) * .63}s`;
+        const phase = `-${.38 + i * 1.29}s`;
+        return (
+          <g key={i} opacity="0" data-wave-particle>
+            <animateMotion path={paths[i % paths.length]} rotate="auto" dur={duration} begin={phase} repeatCount="indefinite" />
+            <animate attributeName="opacity" values={i % 3 === 0 ? "0;.78;.52;0" : "0;.51;.35;0"} keyTimes="0;.19;.72;1" dur={duration} begin={phase} repeatCount="indefinite" />
+            <path d="M-12 0H-3" stroke="#bce792" strokeWidth="1.25" strokeLinecap="round" opacity=".55" />
+            <circle r={i % 3 === 0 ? 2.45 : 1.65} fill={i % 2 === 0 ? "#eff9bd" : "#b5f098"} />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+function FoldBreeze({ paths }: { paths: readonly string[] }) {
+  return (
+    <svg className={styles.foldBreeze} viewBox="0 0 1000 550" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+      <WaveSparks paths={paths} count={5} />
+    </svg>
+  );
+}
+
 const introduction = {
   ro: {
     description: "FlowCraft Studio este un studio independent de design și dezvoltare web. Descoperă cum am lucrat cu Arta în Dar, Zephira Events și AHA Craft Beer.",
@@ -84,7 +122,8 @@ export default async function StoryHome({params}: Props) {
           <div className={styles.printStage} data-print-stage aria-hidden="true">
             <svg className={styles.printThread} viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" focusable="false" fill="none">
               <path {...printThread} className={styles.printThreadBase} stroke="currentColor" strokeWidth="2.6" />
-              <path {...printThread} className={styles.printThreadSweep} stroke="#ddf3bc" strokeWidth="4" data-print-thread-sweep />
+              <path {...printThread} className={styles.printThreadGlow} stroke="#b6ef86" strokeWidth="11" />
+              <WaveSparks paths={breezePaths.opening} count={8} />
             </svg>
           </div>
           <div className={styles.heroCopy} data-home-opening-copy>
@@ -117,9 +156,9 @@ export default async function StoryHome({params}: Props) {
 
         <div className={`${styles.printAfter} ${styles.flowEdition}`} data-print-after>
           <div className={styles.flowBackdrop} aria-hidden="true">
-            <i className={styles.waveTide} data-motion-trace />
-            <i className={styles.waveMiddle} data-motion-trace />
-            <i className={styles.waveReturn} data-motion-trace />
+            <i className={styles.waveTide}><FoldBreeze paths={breezePaths.tide} /></i>
+            <i className={styles.waveMiddle}><FoldBreeze paths={breezePaths.middle} /></i>
+            <i className={styles.waveReturn}><FoldBreeze paths={breezePaths.return} /></i>
           </div>
           <section className={`${styles.homeChapter} ${styles.studioOpening}`} id="studio" aria-labelledby="studio-title">
             <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.studio}</p><span aria-hidden="true">01 / 03</span></div>

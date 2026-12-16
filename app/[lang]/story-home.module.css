@@ -317,19 +317,6 @@
 }
 .printThread{position:absolute;z-index:1;inset:0;width:100%;height:100%}
 .printThreadBase{opacity:.95}
-.printThreadSweep{opacity:0}
-@keyframes thread-ink-pass{
-  0%{stroke-dashoffset:.14;opacity:0}
-  16%{opacity:.70}
-  72%{opacity:.62}
-  100%{stroke-dashoffset:-1;opacity:0}
-}
-@media (prefers-reduced-motion:no-preference){
-  .printThreadSweep{
-    stroke-dasharray:.115 1;
-    animation:thread-ink-pass 4.65s cubic-bezier(.35,.22,.65,.78) .18s both;
-  }
-}
 .page[data-story-view="home"] .heroCopy{
   min-height:calc(var(--plate-h) - clamp(49px,6.3vw,100px));
   position:relative;
@@ -813,27 +800,18 @@
   }
 }
 
-/* Motion belongs to the ink alone. Each fold settles once as it comes into view. */
-@keyframes home-engraving-opening{
-  0%,100%{background-position:center top}
-  48%{background-position:calc(50% + var(--opening-ink-shift, 11px)) top}
+/* Keep the engraving still; only the loose particles travel through the light. */
+.printThreadGlow{opacity:.24;filter:blur(7px)}
+.page[data-story-view="home"] .printStage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 29% 26% at 75% 55%,#c9ed902a,transparent 95%);
+  mix-blend-mode:screen;
 }
-@keyframes home-engraving-fold{
-  0%,100%{translate:0 0;filter:brightness(1)}
-  52%{translate:var(--fold-shift, 14px) var(--fold-lift, -7px);filter:brightness(1.16)}
+.foldBreeze{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flowBackdrop>i::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 38% 30% at 66% 52%,#cfed932e,transparent 95%);
+  mix-blend-mode:screen;
 }
-@media(prefers-reduced-motion:no-preference){
-  .page[data-story-view="home"] .printStage{
-    animation:home-engraving-opening 4.7s cubic-bezier(.42,0,.48,1) .18s both;
-  }
-  .flowBackdrop>i[data-motion-arrived]{
-    animation:home-engraving-fold var(--fold-time,4.35s) cubic-bezier(.39,0,.57,1) both;
-  }
-  .waveMiddle{--fold-shift:-16px;--fold-lift:-9px;--fold-time:4.7s}
-  .waveReturn{--fold-shift:12px;--fold-lift:-6px;--fold-time:4.55s}
-  @media(max-width:720px){
-    .page[data-story-view="home"] .printStage{--opening-ink-shift:7px}
-    .flowBackdrop>i{--fold-shift:8px;--fold-lift:-4px}
-    .flowBackdrop .waveMiddle{--fold-shift:-8px}
-  }
-}
+.waveSparks{filter:drop-shadow(0 0 3px #abed7baa)}
+@media(prefers-reduced-motion:reduce){.waveSparks{display:none}}
