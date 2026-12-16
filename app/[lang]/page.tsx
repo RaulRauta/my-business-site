@@ -99,6 +99,63 @@ const introduction = {
   },
 } as const;
 
+const studioNotes = {
+  ro: {
+    principles: [
+      ["Claritate", "Oferta și informațiile importante se găsesc ușor, inclusiv pe telefon."],
+      ["Atmosferă", "Imaginile, ritmul și interacțiunile transmit ceva ce vizitatorul poate ține minte."],
+      ["Direcție", "De la prima impresie până la contact, rezervare sau cerere, următorul pas e ușor de găsit."],
+    ],
+    services: "Vezi serviciile",
+    method: "Cum lucrăm",
+    methodTitle: "Întâi structura. Apoi atmosfera.",
+    methodText: "Începem cu ce faci, cu oamenii cărora te adresezi și cu ce vrei să afle sau să poată face pe site.",
+    steps: [
+      ["Descoperire", "Înțelegem afacerea, publicul și scopul site-ului."],
+      ["Structură", "Punem în ordine informațiile și traseul prin pagini."],
+      ["Direcție vizuală", "Alegem imaginile, ritmul și stilul potrivit poveștii."],
+      ["Dezvoltare", "Construim site-ul și interacțiunile pe care le-am stabilit."],
+      ["Finisare și lansare", "Verificăm site-ul pe telefon și desktop, apoi îl lansăm."],
+    ],
+    methodLink: "Vezi procesul complet",
+    labTitle: "Două concepte pe care le poți explora.",
+    labIntro: "În Studio Lab încercăm idei pe site-uri demonstrative, nu doar pe machete.",
+    demos: [
+      ["Morrow Café", "Cafenea", "Un concept editorial care pornește de la atmosfera locului și ajunge firesc la meniu și rezervare."],
+      ["Restaurant Concept", "Restaurant", "O prezentare cu ritm cinematografic, în care experiența unui restaurant duce firesc spre rezervare."],
+    ],
+    openDemo: "Deschide demoul",
+  },
+  en: {
+    principles: [
+      ["Clarity", "The offer and key information are easy to find, including on mobile."],
+      ["Atmosphere", "Images, rhythm and interactions give visitors something to remember."],
+      ["Direction", "From first impression to contact, a booking or an enquiry, the next step is easy to find."],
+    ],
+    services: "See our services",
+    method: "How we work",
+    methodTitle: "First the structure. Then the atmosphere.",
+    methodText: "We begin with what you do, who you’re speaking to and what you want people to learn or do on your site.",
+    steps: [
+      ["Discovery", "We get to know the business, its audience and what the site needs to do."],
+      ["Structure", "We organise the information and plan the journey through the pages."],
+      ["Visual direction", "We choose the imagery, rhythm and style that suit the story."],
+      ["Development", "We build the site and the interactions we’ve planned."],
+      ["Polish and launch", "We check the site on mobile and desktop, then launch it."],
+    ],
+    methodLink: "See the full process",
+    labTitle: "Two concepts you can explore.",
+    labIntro: "Studio Lab is where we try out ideas in working demos, not just mockups.",
+    demos: [
+      ["Morrow Café", "Café", "An editorial concept that starts with the feel of the café and leads naturally to its menu and bookings."],
+      ["Restaurant Concept", "Restaurant", "A cinematic presentation that leads naturally from the dining experience to a reservation."],
+    ],
+    openDemo: "Open the demo",
+  },
+} as const;
+
+const demoRoutes = ["/projects/morrow-cafe", "/demo/restaurant"] as const;
+
 type Props = { params: Promise<{lang:string}> };
 
 export async function generateMetadata({params}: Props): Promise<Metadata> {
@@ -113,6 +170,7 @@ export default async function StoryHome({params}: Props) {
   preload("/story-first/matrita.webp", { as: "image", fetchPriority: "high" });
   const t = copy[lang];
   const home = introduction[lang];
+  const notes = studioNotes[lang];
   return (
     <div className={styles.page} data-story-home data-story-view="home" data-lang={lang} id="top">
       <a className={styles.skip} href="#content">{t.skip}</a>
@@ -161,15 +219,23 @@ export default async function StoryHome({params}: Props) {
             <i className={styles.waveReturn}><FoldBreeze paths={breezePaths.return} /></i>
           </div>
           <section className={`${styles.homeChapter} ${styles.studioOpening}`} id="studio" aria-labelledby="studio-title">
-            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.studio}</p><span aria-hidden="true">01 / 03</span></div>
+            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.studio}</p><span aria-hidden="true">01 / 05</span></div>
             <div className={styles.studioIntro} data-home-reveal>
               <h2 id="studio-title">{home.studioTitle}</h2>
-              <p>{home.studioText}</p>
+              <div>
+                <p>{home.studioText}</p>
+                <Link className={styles.homeLink} href={`/${lang}/services`}>{notes.services} <StudioArrow /></Link>
+              </div>
             </div>
+            <dl className={styles.studioPrinciples} data-home-reveal>
+              {notes.principles.map(([title, detail], i) => <div key={title}>
+                <span aria-hidden="true">0{i+1}</span><dt>{title}</dt><dd>{detail}</dd>
+              </div>)}
+            </dl>
           </section>
 
           <section className={styles.homeChapter} aria-labelledby="projects-title">
-            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.projects}</p><span aria-hidden="true">02 / 03</span></div>
+            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.projects}</p><span aria-hidden="true">02 / 05</span></div>
             <h2 className={styles.chapterHeading} id="projects-title" data-home-reveal>{home.projectsTitle}</h2>
             <ol className={styles.projectStories}>
               {work.map((entry, i) => <li key={entry.id} className={styles.projectStory}>
@@ -186,8 +252,38 @@ export default async function StoryHome({params}: Props) {
             </ol>
           </section>
 
+          <section className={styles.homeChapter} aria-labelledby="home-method-title">
+            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{notes.method}</p><span aria-hidden="true">03 / 05</span></div>
+            <div className={styles.methodSpread}>
+              <div data-home-reveal>
+                <h2 id="home-method-title">{notes.methodTitle}</h2>
+                <p>{notes.methodText}</p>
+                <Link className={styles.homeLink} href={`/${lang}/process`}>{notes.methodLink} <StudioArrow /></Link>
+              </div>
+              <ol className={styles.methodSequence} data-home-reveal="copy">
+                {notes.steps.map(([title, detail], i) => <li key={title}>
+                  <span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{detail}</p></div>
+                </li>)}
+              </ol>
+            </div>
+          </section>
+
+          <section className={styles.homeChapter} aria-labelledby="home-lab-title">
+            <div className={styles.printFolio}><p className={styles.eyebrow}><span />Studio Lab</p><span aria-hidden="true">04 / 05</span></div>
+            <div className={styles.studioIntro} data-home-reveal>
+              <h2 id="home-lab-title">{notes.labTitle}</h2><p>{notes.labIntro}</p>
+            </div>
+            <div className={styles.labProofs} data-home-reveal="copy">
+              {notes.demos.map(([title, type, detail], i) => <article key={title}>
+                <p className={styles.projectLabel}>{type}</p>
+                <h3>{title}</h3><p>{detail}</p>
+                <Link className={styles.homeLink} href={`/${lang}${demoRoutes[i]}`} aria-label={`${notes.openDemo}: ${title}`}>{notes.openDemo} <StudioArrow /></Link>
+              </article>)}
+            </div>
+          </section>
+
           <section className={`${styles.homeChapter} ${styles.studioPurpose}`} aria-labelledby="purpose-title">
-            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.purpose}</p><span aria-hidden="true">03 / 03</span></div>
+            <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.purpose}</p><span aria-hidden="true">05 / 05</span></div>
             <h2 id="purpose-title" data-home-reveal>{home.purposeTitle}</h2>
             <p data-home-reveal="copy">{home.purposeText}</p>
             <div className={styles.purposeLinks} data-home-reveal="copy">
