@@ -16,7 +16,7 @@
   function scan() {
     const home = document.querySelector("[data-story-home]");
     if (!home) return;
-    for (const decoration of home.querySelectorAll("[data-motion-trace]")) {
+    for (const decoration of home.querySelectorAll("[data-motion-trace],[data-home-reveal]")) {
       if (observed.has(decoration)) continue;
       observed.add(decoration);
       if (watch) watch.observe(decoration);

@@ -87,7 +87,7 @@ export default async function StoryHome({params}: Props) {
               <path {...printThread} className={styles.printThreadSweep} stroke="#ddf3bc" strokeWidth="4" data-print-thread-sweep />
             </svg>
           </div>
-          <div className={styles.heroCopy}>
+          <div className={styles.heroCopy} data-home-opening-copy>
             <p className={styles.printKicker}>Find your flow</p>
             <h1 id="headline">{t.first}<br/><em>{t.last}</em></h1>
             <p className={styles.intro}>{home.lead}</p>
@@ -97,7 +97,7 @@ export default async function StoryHome({params}: Props) {
           </div>
           <div className={`${styles.flow} ${styles.openingGallery}`} data-opening-gallery>
             <ol className={`${styles.film} ${styles.steppedProjects}`} aria-label={t.chapterLabel}>
-              {work.map((entry, i) => <li key={entry.id}>
+              {work.map((entry, i) => <li key={entry.id} data-home-opening-tile>
                 <Link
                   className={styles.frame}
                   data-print-photo={entry.id}
@@ -107,6 +107,7 @@ export default async function StoryHome({params}: Props) {
                   <Image src={`/story-first/${entry.id}.webp`} alt="" fill style={{objectPosition:"var(--art-focus, 50% 49%)"}} sizes="(max-width: 720px) 32vw, (max-width: 1600px) 33vw, 525px" />
                   <span className={styles.frameIndex} aria-hidden="true">0{i+1}</span>
                   <span className={styles.frameName}>{entry.name}</span>
+                  <span className={styles.frameDirection} aria-hidden="true"><StudioArrow /></span>
                 </Link>
               </li>)}
             </ol>
@@ -122,7 +123,7 @@ export default async function StoryHome({params}: Props) {
           </div>
           <section className={`${styles.homeChapter} ${styles.studioOpening}`} id="studio" aria-labelledby="studio-title">
             <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.studio}</p><span aria-hidden="true">01 / 03</span></div>
-            <div className={styles.studioIntro}>
+            <div className={styles.studioIntro} data-home-reveal>
               <h2 id="studio-title">{home.studioTitle}</h2>
               <p>{home.studioText}</p>
             </div>
@@ -130,21 +131,27 @@ export default async function StoryHome({params}: Props) {
 
           <section className={styles.homeChapter} aria-labelledby="projects-title">
             <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.projects}</p><span aria-hidden="true">02 / 03</span></div>
-            <h2 className={styles.chapterHeading} id="projects-title">{home.projectsTitle}</h2>
-            <ol className={styles.steppedNotes}>
-              {work.map((entry, i) => <li key={entry.id} className={styles.projectNotes}>
-                <p className={styles.projectLabel}><span aria-hidden="true">0{i+1} / </span>{entry[lang].type}</p>
-                <h3>{entry.name}</h3>
-                <p>{home.cases[i]}</p>
+            <h2 className={styles.chapterHeading} id="projects-title" data-home-reveal>{home.projectsTitle}</h2>
+            <ol className={styles.projectStories}>
+              {work.map((entry, i) => <li key={entry.id} className={styles.projectStory}>
+                <figure className={styles.projectPrint} data-project-print={entry.id} data-home-reveal>
+                  <div className={styles.projectImage}><Image src={`/story-first/${entry.id}.webp`} alt={entry[lang].alt} fill sizes="(max-width: 720px) 94vw, (max-width: 1600px) 50vw, 750px" /></div>
+                </figure>
+                <div className={styles.projectNotes} data-home-reveal="copy">
+                  <p className={styles.projectLabel}><span aria-hidden="true">0{i+1} / </span>{entry[lang].type}</p>
+                  <h3>{entry.name}</h3>
+                  <p>{home.cases[i]}</p>
+                  <Link className={styles.homeLink} href={`/${lang}/projects#story-${entry.id}`} aria-label={`${home.details}: ${entry.name}`}>{home.details} <StudioArrow /></Link>
+                </div>
               </li>)}
             </ol>
           </section>
 
           <section className={`${styles.homeChapter} ${styles.studioPurpose}`} aria-labelledby="purpose-title">
             <div className={styles.printFolio}><p className={styles.eyebrow}><span />{home.purpose}</p><span aria-hidden="true">03 / 03</span></div>
-            <h2 id="purpose-title">{home.purposeTitle}</h2>
-            <p>{home.purposeText}</p>
-            <div className={styles.purposeLinks}>
+            <h2 id="purpose-title" data-home-reveal>{home.purposeTitle}</h2>
+            <p data-home-reveal="copy">{home.purposeText}</p>
+            <div className={styles.purposeLinks} data-home-reveal="copy">
               <Link className={styles.homeLink} href={`/${lang}/process`}>{home.process} <StudioArrow /></Link>
               <Link className={styles.homeLink} href={`/${lang}/contact`}>{home.contact} <StudioArrow /></Link>
             </div>
