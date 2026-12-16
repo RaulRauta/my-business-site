@@ -1,0 +1,19 @@
+@keyframes matrita-ink-settle {
+  from { opacity: .7; stroke-dashoffset: .12; }
+  to { opacity: 1; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-story-view] [data-motion-trace][data-motion-arrived] [data-motion-ink] {
+    animation: matrita-ink-settle .88s cubic-bezier(.22,.62,.34,1) both;
+  }
+  [data-story-view="projects"] [data-motion-trace][data-motion-arrived] [data-motion-ink] + [data-motion-ink] {
+    animation-delay: .11s;
+  }
+  [data-story-view="projects"] [data-flow-link],
+  [data-story-view="home"] [data-print-project] :is(img,span) {
+    transition-timing-function: cubic-bezier(.22,.62,.34,1);
+  }
+  [data-story-view="home"] [data-print-project]:focus-visible img {
+    transform: none;
+  }
+}

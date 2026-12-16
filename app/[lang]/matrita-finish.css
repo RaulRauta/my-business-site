@@ -1,0 +1,36 @@
+/* Final foreground details only; the original engraved background remains unchanged. */
+[data-story-view] [data-studio-arrow] {
+  flex: none;
+  display: inline-block;
+  vertical-align: -.16em;
+}
+[data-story-view] [data-print-photo] {
+  --art-focus: 50% 49%;
+}
+[data-story-view="home"] [data-print-photo] img {
+  object-position: var(--art-focus);
+}
+[data-story-view="home"] [data-print-photo="arta"] { --art-focus: 50% 56%; }
+[data-story-view="home"] [data-print-photo="zeph"] { --art-focus: 50% 43%; }
+[data-story-view="home"] [data-print-photo="aha"] { --art-focus: 50% 39%; }
+[data-story-view] [data-print-case-image] {
+  border-radius: 2px;
+  border-color: #c3ad8685;
+  background-color: #171b20;
+  box-shadow: 0 0 0 4px #d1bc9620;
+}
+[data-story-view] [data-print-case-image]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px #e4d3b432;
+}
+[data-story-view] [data-print-case-image="arta"] img { object-position: 50% 55%; }
+[data-story-view] [data-print-case-image="zeph"] img { object-position: 50% 44%; }
+[data-story-view] [data-print-case-image="aha"] img { object-position: 50% 42%; }
+@media (max-width: 560px) {
+  [data-story-view="home"] [data-print-photo="arta"] { --art-focus: 61% 55%; }
+  [data-story-view="home"] [data-print-photo="zeph"] { --art-focus: 55% 45%; }
+  [data-story-view="home"] [data-print-photo="aha"] { --art-focus: 57% 41%; }
+}

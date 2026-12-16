@@ -1,6 +1,8 @@
+import StudioArrow from "./studio-arrow";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import { preload } from "react-dom";
 import Link from "next/link";
 import { copy, work } from "@/lib/story-flow";
 import StoryFooter from "./story-footer";
@@ -25,6 +27,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 export default async function StoryHome({params}: Props) {
   const {lang} = await params;
   if (lang !== "ro" && lang !== "en") notFound();
+  preload("/story-first/matrita.webp", { as: "image", fetchPriority: "high" });
   const t = copy[lang];
   const moments = [t.people, t.path, t.world];
   const contact = `/${lang}/contact`;
@@ -45,15 +48,15 @@ export default async function StoryHome({params}: Props) {
             <h1 id="headline">{t.first}<br/><em>{t.last}</em></h1>
             <p className={styles.intro}>{t.intro}</p>
             <div className={styles.heroActions}>
-              <Link className={styles.printAction} href={`/${lang}/projects`}>{lang === "ro" ? "Vezi proiectele" : "See our work"} <span aria-hidden="true">↗︎</span></Link>
-              <Link className={styles.softButton} href={contact}>{t.contact} <span aria-hidden="true">↗︎</span></Link>
+              <Link className={styles.printAction} href={`/${lang}/projects`}>{lang === "ro" ? "Vezi proiectele" : "See our work"} <StudioArrow /></Link>
+              <Link className={styles.softButton} href={contact}>{t.contact} <StudioArrow /></Link>
             </div>
           </div>
           <div className={styles.flow}>
             <ol className={styles.film} aria-label={t.chapterLabel}>
               {work.map((entry,i) => <li key={entry.id}>
-                <Link className={styles.frame} data-print-project={i} href={`/${lang}/projects#story-${entry.id}`} aria-label={`0${i+1} · ${entry.name} · ${moments[i]}`}>
-                  <Image src={`/story-first/${entry.id}.webp`} alt="" fill unoptimized priority sizes="(max-width: 720px) 32vw, 34vw"/>
+                <Link className={styles.frame} data-print-project={i} data-print-photo={entry.id} href={`/${lang}/projects#story-${entry.id}`} aria-label={`0${i+1} · ${entry.name} · ${moments[i]}`}>
+                  <Image src={`/story-first/${entry.id}.webp`} alt="" fill style={{objectPosition: "var(--art-focus, 50% 49%)"}} sizes="(max-width: 720px) 32vw, (max-width: 1600px) 33vw, 525px"/>
                   <span className={styles.frameIndex}>0{i+1}</span>
                   <span className={styles.frameName}>{entry.name}</span>
                 </Link>

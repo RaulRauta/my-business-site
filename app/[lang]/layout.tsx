@@ -1,3 +1,7 @@
+import "./matrita-type-polish.css";
+import "./matrita-motion-polish.css";
+import "./matrita-finish.css";
+
 export default async function Layout({
   children,
   params,

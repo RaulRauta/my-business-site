@@ -1,0 +1,58 @@
+/* Type sits on the existing Matrița artwork. Work pages and demos opt out by default. */
+[data-story-view] main :is(h1, h2, h3) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-story-view] main h1 {
+  line-height: 1.025;
+  letter-spacing: -.049em;
+}
+[data-story-view] main h2 {
+  line-height: 1.10;
+  letter-spacing: -.041em;
+}
+[data-story-view] main h3 { line-height: 1.20; }
+[data-story-view] main :is(article, section) p:not(:has(> span:first-child)) {
+  max-inline-size: 64ch;
+  text-wrap: pretty;
+}
+[data-story-view] main :is(
+  section[aria-labelledby="headline"],
+  section[aria-labelledby="process-title"],
+  section[aria-labelledby="contact-title"]
+) > div > h1 + p {
+  max-inline-size: 52ch;
+  line-height: 1.63;
+  color: color-mix(in srgb, var(--ink) 81%, var(--muted));
+}
+[data-story-view="home"] main #headline {
+  text-wrap: wrap;
+  line-height: 1.015;
+}
+[data-story-view="home"] main #headline + p { max-inline-size: 38ch; }
+[data-story-view="contact"] main #package-title {
+  line-height: 1.5;
+  letter-spacing: .13em;
+}
+[data-story-view="contact"] main :is(label, legend) {
+  line-height: 1.4;
+}
+
+@media (max-width: 860px) {
+  [data-story-view]:not([data-story-view="home"]) main :is(h1#headline, h1#process-title, h1#contact-title) {
+    font-size: clamp(2.28rem, 6vw, 4.875rem);
+    line-height: 1.045;
+  }
+}
+@media (max-width: 520px) {
+  [data-story-view="home"] main #headline {
+    font-size: clamp(2.35rem, 11vw, 3.8rem);
+    line-height: 1.025;
+  }
+  [data-story-view] main :is(h2#contact-title, h2#approach-title) { line-height: 1.105; }
+  [data-story-view] main h3 { letter-spacing: -.025em; }
+  [data-story-view] main h1 + p {
+    font-size: max(.9375rem, 1em);
+    line-height: 1.58;
+  }
+}

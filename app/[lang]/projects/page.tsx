@@ -1,3 +1,4 @@
+import StudioArrow from "../studio-arrow";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -37,7 +38,7 @@ export default async function ProjectsPage({params}: Props) {
             <p className={styles.eyebrow}><span />{ep.meta} · FlowCraft Studio</p>
             <h1 id="headline">{t.workTitle}<br/><em>{t.workItalic}</em></h1>
           </div>
-          <div><p>{ep.intro}</p><Link className={styles.textLink} href={`/${lang}`}>{ep.home} <span aria-hidden="true">↖︎</span></Link></div>
+          <div><p>{ep.intro}</p><Link className={styles.textLink} href={`/${lang}`}>{ep.home} <StudioArrow direction="back" /></Link></div>
         </section>
         <div className={styles.routeIntro}>
           <div className={styles.routeSignal} data-motion-trace aria-hidden="true">
@@ -65,8 +66,8 @@ export default async function ProjectsPage({params}: Props) {
           <div className={styles.workGrid}>
             {work.map((entry,i) => <article className={styles.card} key={entry.id} id={`story-${entry.id}`} data-flow-stage>
               <span className={styles.junction} aria-hidden="true">0{i+1}</span>
-              <div className={styles.cardImage}>
-                <Image src={`/story-first/${entry.id}.webp`} alt={entry[lang].alt} width={760} height={600} unoptimized sizes="(max-width: 720px) 90vw, (max-width: 1000px) 45vw, 30vw"/>
+              <div className={styles.cardImage} data-print-case-image={entry.id}>
+                <Image src={`/story-first/${entry.id}.webp`} alt={entry[lang].alt} fill sizes="(max-width: 720px) 90vw, (max-width: 1600px) 47vw, 700px"/>
               </div>
               <div className={styles.cardCopy}><p className={styles.type}>{entry[lang].type}</p>
               <h3>{entry.name}</h3>
@@ -77,8 +78,8 @@ export default async function ProjectsPage({params}: Props) {
                 <div><dt>{ep.use}</dt><dd>{ep.details[i][1]}</dd></div>
               </dl>
               <p className={styles.principle}><strong>{t.principle}</strong>{t.lessons[i]}</p>
-              <div className={styles.caseLinks}><a className={styles.textLink} href={entry.url} aria-label={`${t.visit} ${entry.name}`}>{t.visit} <span aria-hidden="true">↗︎</span></a>
-              <a className={styles.nextCase} href={`#${stageIds[i+1]}`}>{t.nextStage} <span aria-hidden="true">↓</span></a></div></div>
+              <div className={styles.caseLinks}><a className={styles.textLink} href={entry.url} aria-label={`${t.visit} ${entry.name}`}>{t.visit} <StudioArrow /></a>
+              <a className={styles.nextCase} href={`#${stageIds[i+1]}`}>{t.nextStage} <StudioArrow direction="down" /></a></div></div>
             </article>)}
           </div>
         </section>
@@ -89,7 +90,7 @@ export default async function ProjectsPage({params}: Props) {
             <div>
               <p className={styles.eyebrow}><span />{t.method.replace(/^02/, "04")}</p>
               <h2 id="approach-title">{ep.shared[0]}<br/><em>{ep.shared[1]}</em></h2>
-              <Link href={`/${lang}#approach`} className={styles.textLink}>{t.approach} <span aria-hidden="true">↗︎</span></Link>
+              <Link href={`/${lang}#approach`} className={styles.textLink}>{t.approach} <StudioArrow /></Link>
             </div>
             <ol>
               {ep.sharedSteps.map(([title, detail], i) => <li key={title}><span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{detail}</p></div></li>)}
@@ -105,7 +106,7 @@ export default async function ProjectsPage({params}: Props) {
               <path data-motion-ink pathLength="1" d="M1 30 H54 L75 15 H141 M1 22 H46 L67 7 H101" stroke="currentColor"/>
               <circle cx="141" cy="15" r="2" fill="currentColor"/>
             </svg>
-            <Link className={styles.button} href={contact}>{t.contact} <span aria-hidden="true">↗︎</span></Link>
+            <Link className={styles.button} href={contact}>{t.contact} <StudioArrow /></Link>
           </div>
         </section>
         </div>
@@ -139,7 +140,7 @@ export default async function ProjectsPage({params}: Props) {
                   </dl>
                 </details>
                 <div className={styles.caseLinks}>
-                  {!demo.disabledDemo && <a className={styles.textLink} href={demo.demoHref}>{lab.showroom.viewDemo} <span aria-hidden="true">↗︎</span></a>}
+                  {!demo.disabledDemo && <a className={styles.textLink} href={demo.demoHref}>{lab.showroom.viewDemo} <StudioArrow /></a>}
                   {demo.disabledDemo && <span className={styles.labStatus}>{lab.showroom.unavailableDemo}</span>}
                   {demo.detailsHref && <Link className={styles.textLink} href={demo.detailsHref}>{lab.showroom.details}</Link>}
                 </div>

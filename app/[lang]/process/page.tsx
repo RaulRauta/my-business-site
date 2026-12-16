@@ -1,3 +1,4 @@
+import StudioArrow from "../studio-arrow";
 import Link from "next/link";
 import StoryHeader from "../story-header";
 import StoryFooter from "../story-footer";
@@ -366,8 +367,8 @@ export default async function ProcessPage({
   const isRo = lang === "ro";
   const actions = (primary: string, secondary: string) => (
     <div className={process.actions}>
-      <Link href={`/${lang}/contact`} className={styles.button}>{primary} <span aria-hidden="true">↗</span></Link>
-      <Link href={`/${lang}/projects`} className={styles.textLink}>{secondary} <span aria-hidden="true">↗</span></Link>
+      <Link href={`/${lang}/contact`} className={styles.button}>{primary} <StudioArrow /></Link>
+      <Link href={`/${lang}/projects`} className={styles.textLink}>{secondary} <StudioArrow /></Link>
     </div>
   );
 

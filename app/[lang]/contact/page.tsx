@@ -1,5 +1,6 @@
 "use client";
 
+import StudioArrow from "../studio-arrow";
 import { use, useState } from "react";
 import CustomSelect from "@/components/CustomSelect";
 import { useSearchParams } from "next/navigation";
@@ -394,7 +395,7 @@ export default function ContactPage({
               {status === "error" && <p className={styles.error} role="alert">{t.error}</p>}
 
               <button type="submit" disabled={loading} className={`${shell.button} ${styles.submit}`}>
-                <span>{loading ? t.loading : t.button}</span><span aria-hidden="true">↗</span>
+                <span>{loading ? t.loading : t.button}</span><StudioArrow />
               </button>
             </form>
           </div>
