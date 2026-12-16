@@ -724,3 +724,30 @@
   }
   .flowEdition .waveTide{top:-3%}
 }
+
+/* Original three rising photo cuts, reunited with the current Home chapters. */
+.page[data-story-view="home"] .heroCopy{
+  min-height:calc(var(--plate-h) - clamp(49px,6.3vw,100px));
+}
+.page[data-story-view="home"] .openingGallery .steppedProjects{margin:0}
+.page[data-story-view="home"] .openingGallery{
+  background:linear-gradient(180deg,transparent 58%,#10141b9e 90%,transparent);
+}
+.page[data-story-view="home"] .steppedProjects .frame:is(:hover,:focus-visible,:active) img{
+  transform:none;filter:saturate(.89);
+}
+.page[data-story-view="home"] .steppedProjects .frame[data-print-photo="zeph"] img{
+  scale:1.055;transform-origin:left center;
+}
+.steppedNotes{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,3vw,48px);
+  margin:clamp(12px,2.4vw,36px) 0 0;padding:0;list-style:none;
+}
+.steppedNotes .projectNotes{padding-block:12px;border-top:1px solid var(--line)}
+.steppedNotes .projectNotes h3{font-size:clamp(21px,2.25vw,34px)}
+@media(max-width:720px){
+  .page[data-story-view="home"] .heroCopy{min-height:clamp(375px,111vw,545px)}
+  .page[data-story-view="home"] .steppedProjects .frameName{font-size:11px}
+  .steppedNotes{grid-template-columns:1fr;gap:4px}
+}
